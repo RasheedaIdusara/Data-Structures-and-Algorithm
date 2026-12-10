@@ -36,7 +36,9 @@ public class Array {
             sb.append(data[i]);
 
             if(i!=size-1) {
+
                 sb.append(",");
+
             }
 
         }
