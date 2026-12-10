@@ -18,7 +18,7 @@ public class Stack {
 
     public void push(int value) {
 
-        if (Top == capacity-1) {
+        if (isFull()) {
             throw new RuntimeException("Stack is full");
         }
 
@@ -29,13 +29,29 @@ public class Stack {
 
     public int pop() {
 
-        if (Top == -1) {
+        if (isEmpty()) {
             throw new RuntimeException("Stack is empty");
         }else {
             return data[Top--];
         }
 
 
+    }
+
+    public int peek() {
+        if (isEmpty()) {
+            throw new RuntimeException("Stack is empty");
+        }
+
+        return data[Top];
+    }
+
+    public boolean isEmpty() {
+        return Top == -1;
+    }
+
+    public boolean isFull() {
+        return Top == capacity-1;
     }
 
 
