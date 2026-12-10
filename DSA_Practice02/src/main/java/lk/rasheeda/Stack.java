@@ -19,7 +19,8 @@ public class Stack {
     public void push(int value) {
 
         if (isFull()) {
-            throw new RuntimeException("Stack is full");
+            //throw new RuntimeException("Stack is full");
+            resize(); //O(n)
         }
 
         Top++;
@@ -52,6 +53,19 @@ public class Stack {
 
     public boolean isFull() {
         return Top == capacity-1;
+    }
+
+    private void resize() {
+
+        capacity =  capacity*2;
+        int[] newData = new int[capacity];
+
+        for (int i = 0; i < Top; i++) {
+            newData[i] = data[i];
+        }
+
+        data = newData;
+
     }
 
 
