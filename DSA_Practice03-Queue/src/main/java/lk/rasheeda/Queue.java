@@ -89,10 +89,10 @@ public class Queue {
             front++;
         }
 
+        System.out.println("DEQUEUE FRONT: " + front + " DEQUEUE REAR: " + rear);
+
         return value;
 
     }
-
-
 
 }
